@@ -1,0 +1,105 @@
+{
+  "theme_and_archetype": {
+    "archetype": "4 (Swiss & High-Contrast)",
+    "theme": "LIGHT",
+    "description": "A stark, data-dense, technical RAG interface heavily inspired by neo-brutalism, editorial research tools, and high-end developer CLIs. Emphasizes structure, information density, and absolute clarity. Avoids all generic SaaS styles, soft shadows, and gradients."
+  },
+  "colors": {
+    "backgrounds": {
+      "page": "#F4F4EE",
+      "card": "#FFFFFF",
+      "inverted": "#111111",
+      "highlight": "#FFF4E5",
+      "surface_alt": "#EBEBE6"
+    },
+    "borders": {
+      "default": "#111111",
+      "subtle": "#CCCCCC",
+      "focus": "#FF3B00"
+    },
+    "text": {
+      "primary": "#111111",
+      "secondary": "#555555",
+      "accent": "#FF3B00",
+      "inverted": "#FFFFFF",
+      "mono": "#333333"
+    },
+    "accents": {
+      "primary": "#FF3B00",
+      "secondary": "#0022FF",
+      "success": "#00B85C",
+      "warning": "#FFB800"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Outfit",
+      "body": "IBM Plex Sans",
+      "mono": "JetBrains Mono"
+    },
+    "scale": {
+      "h1": "text-5xl lg:text-6xl tracking-tighter font-black",
+      "h2": "text-3xl lg:text-4xl tracking-tight font-bold",
+      "h3": "text-sm font-bold uppercase tracking-[0.2em]",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm",
+      "mono_data": "text-xs font-mono tracking-tight"
+    }
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "Generous internal padding: p-6 or p-8 inside bordered containers. Wide structural gaps (gap-8 or gap-12).",
+    "grid_strategy": "Control Room Grid. Base grid-cols-1 md:grid-cols-12. Left sidebar (stats/library/upload): md:col-span-4 lg:col-span-3. Main content (search/results): md:col-span-8 lg:col-span-9.",
+    "borders": "1px or 2px solid #111111 everywhere. No rounded corners (rounded-none). Never use soft drop shadows. Use hard offset shadows: shadow-[4px_4px_0px_#111111].",
+    "alignment": "Strictly left-aligned. Asymmetry creates tension. Center alignment is banned except within graphic empty states."
+  },
+  "components": {
+    "document_library_sidebar": {
+      "layout": "Fixed-feel left column. Contains Stats, Ingestion Queue, and Document List.",
+      "item_style": "1px border-b border-black pt-3 pb-3. Hover: bg-[#EBEBE6].",
+      "metadata": "Use JetBrains Mono for chunk counts and file size.",
+      "uploader": "Dashed border-2 border-black, p-8, bg-[#EBEBE6]. Hover state: solid border-2, bg-black, text-white."
+    },
+    "search_input": {
+      "style": "Massive, screen-wide input box. border-b-4 border-black, no side/top borders. bg-transparent. text-4xl lg:text-5xl placeholder-[#111111]/30 focus:outline-none focus:border-[#FF3B00] pb-4 rounded-none",
+      "interaction": "Cursor must be highly visible. Submit button should be a stark black square with a white arrow.",
+      "search_progress": "ASCII style loader or solid black progress bar moving across the top edge."
+    },
+    "answer_synthesis_card": {
+      "style": "Hero-level card above retrieved passages. bg-white, border-2 border-black, shadow-[8px_8px_0px_#111111], p-8 mb-12.",
+      "typography": "Outfit for the 'Synthesized Answer' heading. IBM Plex Sans for the actual answer text. JetBrains Mono for LLM processing time/stats."
+    },
+    "retrieved_passages": {
+      "layout": "Dense vertical stack. Border-t-2 border-black pt-6.",
+      "card_style": "bg-white border border-black p-5 mb-4 rounded-none hover:-translate-y-1 hover:shadow-[4px_4px_0px_#111111] transition-all duration-200.",
+      "metadata_panel": "Display BM25, Vector, and Rerank scores in pill-shaped boxes or a grid at the bottom of the card. text-xs font-mono border-t border-black pt-3 mt-3.",
+      "highlighting": "Keywords highlighted with bg-[#FFF4E5] and text-[#FF3B00] (stark neon orange)."
+    }
+  },
+  "motion_and_interaction": {
+    "hover": "Hard, crisp transitions. bg-white -> bg-black, text-black -> text-white.",
+    "focus": "Thick 2px borders, ring-0. focus:border-[#FF3B00] focus:ring-0.",
+    "loading": "Use monospace ASCII loaders (e.g., [======    ]) or stark progress bars (solid black fill). Avoid standard spinning circles."
+  },
+  "media_and_assets": {
+    "empty_state_graphic": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/d6bd7010-6441-42c8-a068-695d4fe85430/images/d2e154cf4f920eb28ac413534544ef91f99057acb719f83ed31110099a1f3657.png",
+      "description": "Minimalist technical blueprint texture. Use as an image in the 'No Documents Uploaded' or 'No Results' empty states.",
+      "category": "empty_state"
+    },
+    "hero_banner": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/d6bd7010-6441-42c8-a068-695d4fe85430/images/de11b226cccfe75f9580d36bb3ceb47dd94328dc5f3b4d974af1f63c49c27172.png",
+      "description": "Abstract server rack architecture. Use as a subtle background header for the stats panel or app hero header if applicable. Set opacity to 30% or mix-blend-multiply.",
+      "category": "background"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color palette. Do NOT use Tailwind's default gray/slate colors, use the exact hex codes configured in tailwind.config.js.",
+    "Implement the 'Control Room Grid' (Sidebar + Main Content) layout using pure CSS Grid (grid-cols-1 md:grid-cols-12).",
+    "For Shadcn components (if used), you MUST strip out the soft rounded corners and soft shadows. Hard borders (rounded-none) and hard offset shadows ONLY.",
+    "Ensure all data points (scores, document sizes, chunk counts) are rendered in JetBrains Mono.",
+    "Use Phosphor Icons with the 'bold' or 'fill' weight to match the brutalist aesthetic.",
+    "The search query input must NOT look like a standard Shadcn input. It should be a massive border-bottom-only input, behaving like a command line.",
+    "Import Google Fonts: Outfit, IBM Plex Sans, and JetBrains Mono.",
+    "Always apply `data-testid` to interactive elements."
+  ]
+}
